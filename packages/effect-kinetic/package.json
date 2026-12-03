@@ -1,0 +1,56 @@
+{
+  "name": "effect-kinetic",
+  "version": "0.1.0",
+  "description": "Motion (motion.dev) animations for effect/ui, as mounts.",
+  "keywords": [
+    "animation",
+    "effect",
+    "effect-ui",
+    "gestures",
+    "motion"
+  ],
+  "homepage": "https://github.com/satisfies-labs/effect-kinetic#readme",
+  "bugs": {
+    "url": "https://github.com/satisfies-labs/effect-kinetic/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Satisfies Labs",
+    "url": "https://github.com/satisfies-labs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/satisfies-labs/effect-kinetic.git",
+    "directory": "packages/effect-kinetic"
+  },
+  "files": [
+    "dist",
+    "src",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "vp pack",
+    "prepublishOnly": "vp pack"
+  },
+  "devDependencies": {
+    "effect": "4.2.0",
+    "motion": "14.14.0"
+  },
+  "peerDependencies": {
+    "effect": "4.2.0",
+    "motion": "14.14.0"
+  }
+}
