@@ -1,0 +1,23 @@
+name: Bug report
+description: An animation, gesture or report behaves wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The defineMotion definition, the steps to reproduce, what you expected and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: effect-kinetic 0.1.0 · effect 4.2.0 · motion 14.14.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 158 · macOS 26

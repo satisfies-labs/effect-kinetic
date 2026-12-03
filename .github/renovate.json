@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits", "group:allNonMajor"],
+  "schedule": ["before 6am on monday"],
+  "packageRules": [
+    {
+      "description": "effect/ui is unstable and the package pins exact peer versions: review every bump by hand",
+      "matchPackageNames": ["effect", "motion", "@effect/vitest"],
+      "groupName": "effect and motion",
+      "automerge": false
+    }
+  ]
+}

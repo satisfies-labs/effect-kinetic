@@ -1,0 +1,16 @@
+name: Feature request
+description: An idea for effect-kinetic
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to animate, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How could effect-kinetic solve it? A definition you'd like to write is welcome.
