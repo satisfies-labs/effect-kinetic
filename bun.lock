@@ -21,16 +21,16 @@
     "apps/e2e": {
       "name": "@effect-kinetic/e2e",
       "dependencies": {
+        "@satisfies-labs/effect-kinetic": "workspace:*",
         "effect": "4.2.0",
-        "effect-kinetic": "workspace:*",
         "motion": "14.14.0",
       },
     },
     "apps/site": {
       "name": "@effect-kinetic/site",
       "dependencies": {
+        "@satisfies-labs/effect-kinetic": "workspace:*",
         "effect": "4.2.0",
-        "effect-kinetic": "workspace:*",
         "motion": "14.14.0",
       },
       "devDependencies": {
@@ -41,8 +41,8 @@
     "benchmarks": {
       "name": "@effect-kinetic/benchmarks",
       "dependencies": {
+        "@satisfies-labs/effect-kinetic": "workspace:*",
         "effect": "4.2.0",
-        "effect-kinetic": "workspace:*",
         "motion": "14.14.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",
@@ -56,14 +56,14 @@
     "examples": {
       "name": "@effect-kinetic/examples",
       "dependencies": {
+        "@satisfies-labs/effect-kinetic": "workspace:*",
         "effect": "4.2.0",
-        "effect-kinetic": "workspace:*",
         "motion": "14.14.0",
       },
     },
     "packages/effect-kinetic": {
-      "name": "effect-kinetic",
-      "version": "0.1.0",
+      "name": "@satisfies-labs/effect-kinetic",
+      "version": "0.1.1",
       "devDependencies": {
         "effect": "4.2.0",
         "motion": "14.14.0",
@@ -283,6 +283,8 @@
 
     "@polka/url": ["@polka/url@1.0.0-next.29", "", {}, "sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww=="],
 
+    "@satisfies-labs/effect-kinetic": ["@satisfies-labs/effect-kinetic@workspace:packages/effect-kinetic"],
+
     "@tailwindcss/node": ["@tailwindcss/node@4.3.5", "", { "dependencies": { "@jridgewell/remapping": "^2.3.5", "enhanced-resolve": "^5.24.5", "jiti": "^2.7.0", "lightningcss": "1.33.0", "magic-string": "^1.1.0", "source-map-js": "^1.2.1", "tailwindcss": "4.3.5" } }, "sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g=="],
 
     "@tailwindcss/oxide": ["@tailwindcss/oxide@4.3.5", "", { "optionalDependencies": { "@tailwindcss/oxide-android-arm64": "4.3.5", "@tailwindcss/oxide-darwin-arm64": "4.3.5", "@tailwindcss/oxide-darwin-x64": "4.3.5", "@tailwindcss/oxide-freebsd-x64": "4.3.5", "@tailwindcss/oxide-linux-arm-gnueabihf": "4.3.5", "@tailwindcss/oxide-linux-arm64-gnu": "4.3.5", "@tailwindcss/oxide-linux-arm64-musl": "4.3.5", "@tailwindcss/oxide-linux-x64-gnu": "4.3.5", "@tailwindcss/oxide-linux-x64-musl": "4.3.5", "@tailwindcss/oxide-wasm32-wasi": "4.3.5", "@tailwindcss/oxide-win32-arm64-msvc": "4.3.5", "@tailwindcss/oxide-win32-x64-msvc": "4.3.5" } }, "sha512-PynqGLZsZvwM9tqD/CUxkOIfyd6K5elZ2MooauzJryP/UqXYgi3yYbtt3N0Xe+MHV/eFKPFQCEfIKAqlAS1CBg=="],
@@ -492,8 +494,6 @@
     "dom-accessibility-api": ["dom-accessibility-api@0.5.16", "", {}, "sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg=="],
 
     "effect": ["effect@4.2.0", "", {}, "sha512-F5lnrhVrAME4UWzeguo4Wi7PEKzWB9hLWa23FU1ZN5j3mY0EgJkLw0Oi+7Xu06IS+ek6Lyhop1lT3mN0+f6yvQ=="],
-
-    "effect-kinetic": ["effect-kinetic@workspace:packages/effect-kinetic"],
 
     "effect-oxlint": ["effect-oxlint@0.4.0", "", { "dependencies": { "@oxlint/plugins": "^1.85.0" }, "peerDependencies": { "effect": "^4.0.0" } }, "sha512-IA3ihFKGK0JoZVSPPgPP58988jj4PZ5/asFOhaSYHwDyRRRbkBJn7FX8RiPi++MFpXQvb+3fQpKdPzOvUK9xPQ=="],
 

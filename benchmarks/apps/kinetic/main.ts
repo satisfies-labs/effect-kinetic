@@ -3,7 +3,7 @@
 import { Effect, Layer, Schema } from "effect"
 import { Component, Mount, UiSchema } from "effect/ui"
 import { BrowserHost, Html } from "effect/ui/html"
-import { defineMotion, MotionReport } from "effect-kinetic"
+import { defineMotion, MotionReport } from "@satisfies-labs/effect-kinetic"
 import { ids, rowsFrom, rowCount, timing } from "../spec.ts"
 
 const AnimateRow = defineMotion("AnimateRow", {

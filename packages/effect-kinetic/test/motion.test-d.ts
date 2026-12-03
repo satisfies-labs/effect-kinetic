@@ -1,6 +1,6 @@
 import { Schema } from "effect"
 import { Component, Mount } from "effect/ui"
-import { defineMotion, type MotionReport } from "effect-kinetic"
+import { defineMotion, type MotionReport } from "@satisfies-labs/effect-kinetic"
 import { describe, expectTypeOf, it } from "vite-plus/test"
 
 type Silent<Args = {}> = Mount.Factory<Args, Component.Noop, Element>

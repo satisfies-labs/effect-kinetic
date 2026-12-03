@@ -1,6 +1,6 @@
 // A definition without `exit` takes no
 // `present` arg and reports nothing, so the view needs no message for it.
-import { defineMotion } from "effect-kinetic"
+import { defineMotion } from "@satisfies-labs/effect-kinetic"
 import { Schema } from "effect"
 import { Html } from "effect/ui/html"
 

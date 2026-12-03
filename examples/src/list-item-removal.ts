@@ -1,6 +1,6 @@
 // Hover and exit share one definition, since
 // the row takes one mount.
-import { defineMotion, MotionReport } from "effect-kinetic"
+import { defineMotion, MotionReport } from "@satisfies-labs/effect-kinetic"
 import { Schema } from "effect"
 import { Component, Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"

@@ -2,7 +2,7 @@ import { Schema } from "effect"
 import { Component, Head, Mount, UiSchema, type View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Dialog, DialogDismissReason } from "effect/ui/kit"
-import { MotionReport } from "effect-kinetic"
+import { MotionReport } from "@satisfies-labs/effect-kinetic"
 import { codeOf } from "../code.ts"
 import {
   AnimateButton,
@@ -214,7 +214,7 @@ export const StagesPage = Html.component({
           )
         ),
       model.toasts.length === 0 &&
-        h.p.class("absolute inset-0 grid place-items-center text-gray").children("No toasts.")
+      h.p.class("absolute inset-0 grid place-items-center text-gray").children("No toasts.")
     )
 
     const rowStage = h.div.class(stageClass, "place-items-stretch").children(

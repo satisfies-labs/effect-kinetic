@@ -1,7 +1,7 @@
 import { Effect, Layer, Option, Schema } from "effect"
 import { Component, Mount, UiSchema } from "effect/ui"
 import { BrowserHost, Html } from "effect/ui/html"
-import { defineMotion, MotionReport } from "effect-kinetic"
+import { defineMotion, MotionReport } from "@satisfies-labs/effect-kinetic"
 
 const FadeIn = defineMotion("FadeIn", {
   initial: { opacity: 0, y: 8 },
@@ -48,16 +48,16 @@ const List = Html.component({
       h.button.on("click", ListMessage.ClickedToggle()).children("Toggle"),
       h.output.attr("data-testid", "exited").children(String(model.exited)),
       model.shown &&
-        h.div
-          .attr("data-testid", "item")
-          .onMount(
-            AnimateItem({ present: model.present }).pipe(
-              Mount.map((report) =>
-                MotionReport.matchOrElse(report, { Exited: () => ListMessage.ExitedItem() }, () => Component.noop)
-              )
+      h.div
+        .attr("data-testid", "item")
+        .onMount(
+          AnimateItem({ present: model.present }).pipe(
+            Mount.map((report) =>
+              MotionReport.matchOrElse(report, { Exited: () => ListMessage.ExitedItem() }, () => Component.noop)
             )
           )
-          .children("Item")
+        )
+        .children("Item")
     )
 })
 

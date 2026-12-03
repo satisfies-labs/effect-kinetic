@@ -1,7 +1,7 @@
 // The kit panel owns its element's mount, so
 // the height animates on a wrapper inside it. `holdExit` keeps the panel in
 // the page while the wrapper collapses.
-import { defineMotion, MotionReport } from "effect-kinetic"
+import { defineMotion, MotionReport } from "@satisfies-labs/effect-kinetic"
 import { Schema } from "effect"
 import { Component, Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"

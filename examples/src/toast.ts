@@ -1,7 +1,7 @@
 // The toast list lives in this Model, not in
 // the kit's ToastProvider. The kit's toast root owns its element's mount and
 // only waits for animations on itself, so a Motion exit can't hold it open.
-import { defineMotion, MotionReport } from "effect-kinetic"
+import { defineMotion, MotionReport } from "@satisfies-labs/effect-kinetic"
 import { Schema } from "effect"
 import { Component, Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"

@@ -1,7 +1,7 @@
 // Every definition the demo runs. The page shows this file's source beside
 // each stage, so what you read is what moves.
 import { Schema } from "effect"
-import { defineMotion } from "effect-kinetic"
+import { defineMotion } from "@satisfies-labs/effect-kinetic"
 
 const out = [0.23, 1, 0.32, 1] as const
 

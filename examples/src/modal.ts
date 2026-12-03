@@ -1,7 +1,7 @@
 // The kit Dialog's portal owns its element's
 // mount, so the motion goes on the popup and the backdrop, which have none.
 // `holdExit` keeps the dialog shown while the popup's exit runs.
-import { defineMotion, MotionReport } from "effect-kinetic"
+import { defineMotion, MotionReport } from "@satisfies-labs/effect-kinetic"
 import { Schema } from "effect"
 import { Component, Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"

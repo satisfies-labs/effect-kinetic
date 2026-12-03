@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "effect": "4.2.0",
-    "effect-kinetic": "workspace:*",
+    "@satisfies-labs/effect-kinetic": "workspace:*",
     "motion": "14.14.0"
   },
   "devDependencies": {
