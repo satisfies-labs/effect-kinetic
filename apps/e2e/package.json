@@ -1,0 +1,13 @@
+{
+  "name": "@effect-kinetic/e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vp build"
+  },
+  "dependencies": {
+    "effect": "4.2.0",
+    "effect-kinetic": "workspace:*",
+    "motion": "14.14.0"
+  }
+}
