@@ -3,7 +3,7 @@
   "packages": {
     "packages/effect-kinetic": {
       "release-type": "node",
-      "package-name": "effect-kinetic",
+      "package-name": "@satisfies-labs/effect-kinetic",
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true,
       "changelog-path": "CHANGELOG.md",

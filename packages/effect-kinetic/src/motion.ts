@@ -97,10 +97,10 @@ type MarginValue = `${number}${"px" | "%"}`
 export interface InViewOptions {
   /** Grows or shrinks the viewport, as `rootMargin`, such as `"0px 0px -20% 0px"`. */
   readonly margin?:
-  | MarginValue
-  | `${MarginValue} ${MarginValue}`
-  | `${MarginValue} ${MarginValue} ${MarginValue}`
-  | `${MarginValue} ${MarginValue} ${MarginValue} ${MarginValue}`
+    | MarginValue
+    | `${MarginValue} ${MarginValue}`
+    | `${MarginValue} ${MarginValue} ${MarginValue}`
+    | `${MarginValue} ${MarginValue} ${MarginValue} ${MarginValue}`
   /** How much of the element must be visible: `"some"`, `"all"` or a ratio. */
   readonly amount?: "some" | "all" | number
   /**
@@ -207,8 +207,8 @@ type Strict<S> = { readonly [K in Exclude<keyof S, KnownKey>]: K extends `--${st
 type Checked<S> = S extends true
   ? S
   : S extends (...args: infer P) => infer R
-  ? (...args: P) => R & Strict<R>
-  : S & Strict<S>
+    ? (...args: P) => R & Strict<R>
+    : S & Strict<S>
 
 type OptionKey = keyof GestureOptions<never> | StateKey | "scroll" | "args"
 

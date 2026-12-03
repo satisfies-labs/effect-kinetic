@@ -9,7 +9,7 @@ const generated = ["**/dist/**", "test-results/**", "playwright-report/**"]
 const testFiles = ["**/*.test.*", "**/*.test-d.*", "**/*.spec.*", "**/test/**", "apps/e2e/**", "benchmarks/**"]
 
 export default defineConfig({
-  resolve: { alias: { "effect-kinetic": kinetic } },
+  resolve: { alias: { "@satisfies-labs/effect-kinetic": kinetic } },
   test: {
     include: ["packages/*/test/**/*.test.ts"],
     typecheck: { enabled: true, include: ["packages/*/test/**/*.test-d.ts"], tsconfig: "./tsconfig.json" }

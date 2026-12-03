@@ -6,8 +6,8 @@
     "build": "vp build"
   },
   "dependencies": {
-    "effect": "4.2.0",
     "@satisfies-labs/effect-kinetic": "workspace:*",
+    "effect": "4.2.0",
     "motion": "14.14.0"
   }
 }

@@ -214,7 +214,7 @@ export const StagesPage = Html.component({
           )
         ),
       model.toasts.length === 0 &&
-      h.p.class("absolute inset-0 grid place-items-center text-gray").children("No toasts.")
+        h.p.class("absolute inset-0 grid place-items-center text-gray").children("No toasts.")
     )
 
     const rowStage = h.div.class(stageClass, "place-items-stretch").children(

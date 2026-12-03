@@ -41,33 +41,33 @@ bun add @satisfies-labs/effect-kinetic effect@4.2.0 motion@14.14.0
 A card that enters and lifts on hover. A definition with no `exit`, `press`, `drag` or `pinch` reports nothing, so it goes straight into `onMount`:
 
 ```ts
-import { defineMotion } from "@satisfies-labs/effect-kinetic";
+import { defineMotion } from "@satisfies-labs/effect-kinetic"
 
 export const AnimateCard = defineMotion("AnimateCard", {
   initial: { opacity: 0, y: 8 },
   animate: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] },
+    transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] }
   },
-  hover: { y: -2, transition: { duration: 0.15 } },
-});
+  hover: { y: -2, transition: { duration: 0.15 } }
+})
 
 // In a view
-h.article.onMount(AnimateCard()).children(title);
+h.article.onMount(AnimateCard()).children(title)
 ```
 
 A toast that animates out before it is removed:
 
 ```ts
-import { defineMotion, MotionReport } from "@satisfies-labs/effect-kinetic";
-import { Component, Mount } from "effect/ui";
+import { defineMotion, MotionReport } from "@satisfies-labs/effect-kinetic"
+import { Component, Mount } from "effect/ui"
 
 export const AnimateToast = defineMotion("AnimateToast", {
   initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.2 } },
-  exit: { opacity: 0, y: 16, transition: { duration: 0.15 } },
-});
+  exit: { opacity: 0, y: 16, transition: { duration: 0.15 } }
+})
 
 // In a view
 h.li
@@ -75,14 +75,10 @@ h.li
   .onMount(
     AnimateToast({ present: toast.present }).pipe(
       Mount.map((report) =>
-        MotionReport.matchOrElse(
-          report,
-          { Exited: () => Message.ExitedToast({ id: toast.id }) },
-          () => Component.noop,
-        ),
-      ),
-    ),
-  );
+        MotionReport.matchOrElse(report, { Exited: () => Message.ExitedToast({ id: toast.id }) }, () => Component.noop)
+      )
+    )
+  )
 ```
 
 A progress bar driven by an arg:
@@ -92,11 +88,11 @@ export const AnimateProgress = defineMotion("AnimateProgress", {
   args: { value: Schema.Number },
   animate: ({ value }) => ({
     scaleX: value,
-    transition: { type: "spring", bounce: 0 },
-  }),
-});
+    transition: { type: "spring", bounce: 0 }
+  })
+})
 
-h.div.class("bar").onMount(AnimateProgress({ value: model.progress }));
+h.div.class("bar").onMount(AnimateProgress({ value: model.progress }))
 ```
 
 More in [`examples/`](examples/src): a modal on the kit `Dialog`, rows that collapse on removal, an accordion on the kit `Accordion`, a scroll reveal.
@@ -128,7 +124,7 @@ A motion mount is a normal mount: a `Scene` or `Play` names it by its definition
 s.expectMount(AnimateToast({ present: true }))
   .click("Dismiss")
   .expectMount(AnimateToast({ present: false }))
-  .mounted(AnimateToast, MotionReport.cases.Exited.make({}));
+  .mounted(AnimateToast, MotionReport.cases.Exited.make({}))
 ```
 
 ## Benchmarks

@@ -7,8 +7,8 @@
     "bench": "vp build && node run.ts --cpu 1 && node run.ts --cpu 4"
   },
   "dependencies": {
-    "effect": "4.2.0",
     "@satisfies-labs/effect-kinetic": "workspace:*",
+    "effect": "4.2.0",
     "motion": "14.14.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

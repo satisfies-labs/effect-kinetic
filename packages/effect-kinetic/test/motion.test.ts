@@ -33,16 +33,16 @@ const Toast = Html.component({
   view: (h, model) =>
     h.div(
       model.shown &&
-      h.div
-        .attr("role", "status")
-        .onMount(
-          AnimateToast({ present: model.present }).pipe(
-            Mount.map((report) =>
-              MotionReport.matchOrElse(report, { Exited: () => ToastMessage.ExitedToast() }, () => Component.noop)
+        h.div
+          .attr("role", "status")
+          .onMount(
+            AnimateToast({ present: model.present }).pipe(
+              Mount.map((report) =>
+                MotionReport.matchOrElse(report, { Exited: () => ToastMessage.ExitedToast() }, () => Component.noop)
+              )
             )
           )
-        )
-        .children("Saved", h.button.on("click", ToastMessage.ClickedDismiss()).children("Dismiss"))
+          .children("Saved", h.button.on("click", ToastMessage.ClickedDismiss()).children("Dismiss"))
     )
 })
 

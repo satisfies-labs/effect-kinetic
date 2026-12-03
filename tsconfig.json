@@ -2,9 +2,9 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "jsx": "react-jsx",
-    // In the workspace, `effect-kinetic` is its source, so a change is checked
+    // In the workspace, `@satisfies-labs/effect-kinetic` is its source, so a change is checked
     // everywhere without a build. Consumers get dist/ through `exports`.
-    "paths": { "effect-kinetic": ["./packages/effect-kinetic/src/index.ts"] }
+    "paths": { "@satisfies-labs/effect-kinetic": ["./packages/effect-kinetic/src/index.ts"] }
   },
   "include": [
     "packages/*/src",
