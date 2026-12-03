@@ -1,0 +1,21 @@
+{
+  "name": "@effect-kinetic/benchmarks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vp build",
+    "bench": "vp build && node run.ts --cpu 1 && node run.ts --cpu 4"
+  },
+  "dependencies": {
+    "effect": "4.2.0",
+    "effect-kinetic": "workspace:*",
+    "motion": "14.14.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
+  }
+}
