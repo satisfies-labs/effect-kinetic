@@ -2,6 +2,15 @@
 
 All notable changes are documented here. This file is maintained by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [0.1.2](https://github.com/satisfies-labs/effect-kinetic/compare/v0.1.1...v0.1.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* point aliases and release config to scoped package name ([e450efd](https://github.com/satisfies-labs/effect-kinetic/commit/e450efd24724d2f87a4104b351dafa465fa5fb89))
+* update import paths to include scope for effect-kinetic ([11eeadc](https://github.com/satisfies-labs/effect-kinetic/commit/11eeadcb05caefd859447bb95d68680549590bbc))
+* update package name to include scope ([ebd6b2a](https://github.com/satisfies-labs/effect-kinetic/commit/ebd6b2a02e5d350da1a87306d15c25357018c310))
+
 ## [0.1.1](https://github.com/satisfies-labs/effect-kinetic/compare/v0.1.0...v0.1.1) (2026-12-03)
 
 
