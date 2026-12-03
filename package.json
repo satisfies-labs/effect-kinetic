@@ -1,0 +1,38 @@
+{
+  "name": "effect-kinetic-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "benchmarks",
+    "examples"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vp -C apps/site dev",
+    "build": "vp run -r build",
+    "check": "vp check && tsc --noEmit -p benchmarks",
+    "test": "vp test",
+    "e2e": "playwright test",
+    "bench": "bun run --cwd benchmarks bench",
+    "verify": "bun run check && bun run test && bun run build && bun run e2e"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.0",
+    "@enfect/oxlint": "0.10.1",
+    "@interfere/landmines": "0.4.0",
+    "@playwright/test": "1.65.2",
+    "@typescript-eslint/parser": "8.74.0",
+    "eslint-plugin-ai-guard": "1.4.8",
+    "oxlint-plugin-effect": "0.32.4",
+    "typescript": "7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vite-plus": "1.9.0",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "bun@1.4.5"
+}
