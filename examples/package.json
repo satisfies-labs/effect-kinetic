@@ -1,0 +1,10 @@
+{
+  "name": "@effect-kinetic/examples",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "effect": "4.2.0",
+    "effect-kinetic": "workspace:*",
+    "motion": "14.14.0"
+  }
+}
