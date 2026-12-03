@@ -1,5 +1,5 @@
 {
-  "name": "effect-kinetic",
+  "name": "@satisfies-labs/effect-kinetic",
   "version": "0.1.1",
   "description": "Motion (motion.dev) animations for effect/ui, as mounts.",
   "keywords": [
