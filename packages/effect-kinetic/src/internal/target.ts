@@ -17,10 +17,7 @@ export interface Layers {
   readonly exit: Option.Option<MotionState>
 }
 
-/** Every state a definition can name, lowest priority first, in Motion's order. */
-export const stateKeys = ["animate", "inView", "focus", "hover", "press", "drag", "pinch", "exit"] as const
-
-export type StateKey = (typeof stateKeys)[number]
+export type StateKey = "animate" | "inView" | "focus" | "hover" | "press" | "drag" | "pinch" | "exit"
 
 export interface Flags {
   readonly present: boolean
@@ -51,8 +48,8 @@ export interface Target {
 const when = (active: boolean, state: Option.Option<MotionState>): Option.Option<MotionState> =>
   active ? state : Option.none()
 
-// The gesture and exit layers that apply, lowest priority first, as Motion
-// orders `whileFocus`, `whileHover`, `whileTap`, `whileDrag`, `whilePinch`, `exit`.
+// Lowest priority first, as Motion orders `whileFocus`, `whileHover`,
+// `whileTap`, `whileDrag`, `whilePinch`, `exit`.
 const activeGestures = (layers: Layers, flags: Flags): ReadonlyArray<MotionState> =>
   [
     when(flags.focus, layers.focus),
@@ -63,7 +60,6 @@ const activeGestures = (layers: Layers, flags: Flags): ReadonlyArray<MotionState
     when(!flags.present, layers.exit)
   ].flatMap(Option.toArray)
 
-// The rest state (`animate` or `whileInView`) sits under every gesture.
 const active = (layers: Layers, flags: Flags): ReadonlyArray<MotionState> => [
   ...Option.toArray(when(!layers.restInView || flags.inView, layers.rest)),
   ...activeGestures(layers, flags)
@@ -84,7 +80,8 @@ export const resolveTarget = (layers: Layers, flags: Flags, touched: ReadonlyArr
   return { keyframes, transition, exiting: Option.isSome(layers.exit) && !flags.present }
 }
 
-const keysOf = (state: MotionState): ReadonlyArray<string> => Object.keys(state).filter((key) => key !== "transition")
+export const keysOf = (state: MotionState): ReadonlyArray<string> =>
+  Object.keys(state).filter((key) => key !== "transition")
 
 // Keys a gesture or the exit has named so far. Their base value has to be in
 // the target, so an ended gesture returns there; keys no gesture touched are
@@ -97,21 +94,26 @@ export const touchedKeys = (layers: Layers, flags: Flags, previous: ReadonlyArra
 export const pick = (keyframes: MotionKeyframes, keys: ReadonlyArray<string>): MotionKeyframes =>
   Object.fromEntries(Object.entries(keyframes).filter(([key]) => keys.includes(key)))
 
-// A value `initial` names is where the element starts, so it is also where a
-// waiting rest state or an ended gesture returns before anything else applies.
-export const baseOf = (own: MotionKeyframes, initial: Option.Option<MotionKeyframes>): MotionKeyframes => ({
-  ...own,
-  ...Option.getOrElse(initial, () => ({}))
-})
+// Reading a computed style forces a style recalculation, so only missing keys are read.
+export const extendBase = (
+  base: MotionKeyframes,
+  keys: ReadonlyArray<string>,
+  read: (keys: ReadonlyArray<string>) => MotionKeyframes
+): MotionKeyframes => {
+  const missing = keys.filter((key) => !Object.hasOwn(base, key))
 
-// Reading a computed style forces a style recalculation, so the mount reads
-// only the keys `initial` doesn't already give a starting value.
-export const baseKeys = (
-  states: ReadonlyArray<MotionState>,
-  initial: Option.Option<MotionKeyframes>
-): ReadonlyArray<string> => {
-  const given = Option.match(initial, { onNone: () => new Set<string>(), onSome: (keys) => new Set(Object.keys(keys)) })
-  const keys = new Set(states.flatMap((state) => Object.keys(state)))
+  return missing.length === 0 ? base : { ...base, ...read(missing) }
+}
 
-  return [...keys].filter((key) => key !== "transition" && !given.has(key))
+// A `[from, to]` pair stops Motion from reading the element to find where a value starts.
+export const startingFrom = (keyframes: MotionKeyframes, from: MotionKeyframes): MotionKeyframes => {
+  const starts = new Map(Object.entries(from))
+
+  return Object.fromEntries(
+    Object.entries(keyframes).map(([key, to]) => {
+      const start = starts.get(key)
+
+      return Array.isArray(to) || start === undefined ? [key, to] : [key, [start, to]]
+    })
+  )
 }

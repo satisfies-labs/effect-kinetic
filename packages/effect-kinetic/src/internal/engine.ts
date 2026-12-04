@@ -13,14 +13,14 @@ import type { MotionKeyframes, MotionOptions, MotionState, Resolvable, ScrollEdg
 import * as Gestures from "./gestures.ts"
 import { type DragInfo, MotionReport } from "./report.ts"
 import {
-  baseKeys,
-  baseOf,
+  extendBase,
   type Flags,
   idleFlags,
+  keysOf,
   type Layers,
   resolveTarget,
+  startingFrom,
   type StateKey,
-  stateKeys,
   type Target,
   touchedKeys
 } from "./target.ts"
@@ -38,6 +38,7 @@ type Input<A> = Result.Result<Gestures.GestureEvent, A>
 
 interface Folded<A> {
   readonly args: A
+  readonly base: MotionKeyframes
   readonly flags: Flags
   readonly report: Option.Option<MotionReport>
   /** Keys a gesture or the exit has set, which fall back to the base. */
@@ -84,27 +85,42 @@ const applyGesture = (
     })
   })
 
-const fold =
-  <A extends Args>(options: MotionOptions<A>, base: MotionKeyframes) =>
-  (state: Folded<A>, input: Input<A>): Folded<A> => {
-    const next = Result.match(input, {
-      onFailure: (args) => ({
-        args,
-        flags: { ...state.flags, present: args.present !== false },
-        report: Option.none()
-      }),
-      onSuccess: (event) => ({ args: state.args, ...applyGesture(state.flags, event) })
-    })
-
-    return { ...next, touched: touchedKeys(layersOf(options, next.args, base), next.flags, state.touched) }
-  }
-
-// The element's own value of every key a state names, read once before the
-// mount writes anything, so a gesture that ends returns there.
-const readBase = (node: Element, keys: ReadonlyArray<string>): MotionKeyframes =>
+const readStyles = (node: Element, keys: ReadonlyArray<string>): MotionKeyframes =>
   isHTMLElement(node) || isSVGElement(node)
     ? Object.fromEntries(keys.map((key) => [key, readStyleValue(node, key)]))
     : {}
+
+// Reads a key's own value only when a gesture, the exit or a waiting rest state first names it.
+const settle = <A>(
+  node: Element,
+  options: MotionOptions<A>,
+  previous: Pick<Folded<A>, "base" | "touched">,
+  next: Pick<Folded<A>, "args" | "flags" | "report">
+): Folded<A> => {
+  const layers = layersOf(options, next.args, previous.base)
+  const touched = touchedKeys(layers, next.flags, previous.touched)
+  const rest = layers.restInView && next.flags.inView ? Option.toArray(layers.rest).flatMap(keysOf) : []
+  const base = extendBase(previous.base, [...touched, ...rest], (keys) => readStyles(node, keys))
+
+  return { ...next, base, touched }
+}
+
+const fold =
+  <A extends Args>(node: Element, options: MotionOptions<A>) =>
+  (state: Folded<A>, input: Input<A>): Folded<A> =>
+    settle(
+      node,
+      options,
+      state,
+      Result.match(input, {
+        onFailure: (args) => ({
+          args,
+          flags: { ...state.flags, present: args.present !== false },
+          report: Option.none()
+        }),
+        onSuccess: (event) => ({ args: state.args, ...applyGesture(state.flags, event) })
+      })
+    )
 
 const layersOf = <A>(options: MotionOptions<A>, args: A, base: MotionKeyframes): Layers => ({
   base,
@@ -117,9 +133,6 @@ const layersOf = <A>(options: MotionOptions<A>, args: A, base: MotionKeyframes):
   pinch: resolveField(options, "pinch", args),
   exit: resolveField(options, "exit", args)
 })
-
-const statesOf = <A>(options: MotionOptions<A>, args: A): ReadonlyArray<MotionState> =>
-  stateKeys.flatMap((key) => Option.toArray(resolveField(options, key, args)))
 
 const reducedMotion: Effect.Effect<boolean> = Effect.map(
   Effect.service(HtmlSubscription.MediaQueries),
@@ -148,6 +161,13 @@ const animateTo = (node: Element, target: Target): Effect.Effect<void> =>
       (animation) => Effect.sync(() => animation.stop())
     )
   )
+
+// The first target starts from `initial`, so Motion doesn't read the element.
+const fromInitial = (target: Target, initial: Option.Option<MotionKeyframes>): Target =>
+  Option.match(initial, {
+    onNone: () => target,
+    onSome: (from) => ({ ...target, keyframes: startingFrom(target.keyframes, from) })
+  })
 
 const sameTarget = (a: Target, b: Target): boolean =>
   a.exiting === b.exiting && Equal.equals(a.keyframes, b.keyframes) && Equal.equals(a.transition, b.transition)
@@ -219,11 +239,10 @@ export const run = <A extends Args>(
   Stream.unwrap(
     Effect.sync(() => {
       const initial = Option.fromUndefinedOr(options.initial)
-      const base = baseOf(readBase(node, baseKeys(statesOf(options, args), initial)), initial)
 
       // `complete` writes the end values now. `duration: 0` would wait for
       // Motion's next frame and let the rest state paint first.
-      Option.map(initial, (keyframes) => animate(node, keyframes).complete())
+      Option.map(initial, (keyframes) => animate(node, startingFrom(keyframes, keyframes)).complete())
 
       const inputs = Stream.merge(
         Stream.map(changes, (next): Input<A> => Result.fail(next)),
@@ -234,28 +253,29 @@ export const run = <A extends Args>(
 
       const flags = { ...idleFlags, present: args.present !== false }
 
-      const start: Folded<A> = {
-        args,
-        flags,
-        report: Option.none(),
-        touched: touchedKeys(layersOf(options, args, base), flags, [])
-      }
+      const start = settle(
+        node,
+        options,
+        { base: Option.getOrElse(initial, () => ({})), touched: [] },
+        { args, flags, report: Option.none() }
+      )
 
       // Consumed once: each subscription to `inputs` would attach its own
       // gesture listeners, and a second `drag` on the element steals the first.
-      const animated = Stream.scan(inputs, () => start, fold(options, base)).pipe(
+      const animated = Stream.scan(inputs, () => start, fold(node, options)).pipe(
         Stream.map((state) => ({
           report: state.report,
-          target: resolveTarget(layersOf(options, state.args, base), state.flags, state.touched)
+          target: resolveTarget(layersOf(options, state.args, state.base), state.flags, state.touched)
         })),
         // A report is a fresh value per event, so two presses in a row both pass.
         Stream.changesWith(
           (a, b) => Option.isNone(a.report) && Option.isNone(b.report) && sameTarget(a.target, b.target)
         ),
-        Stream.switchMap(({ report, target }) =>
+        Stream.zipWithIndex,
+        Stream.switchMap(([{ report, target }, index]) =>
           Stream.concat(
             Stream.fromIterable(Option.toArray(report)),
-            Stream.fromEffect(animateTo(node, target)).pipe(
+            Stream.fromEffect(animateTo(node, index === 0 ? fromInitial(target, initial) : target)).pipe(
               Stream.filterMap((done) => (target.exiting ? Result.succeed(Exited.make({})) : Result.fail(done)))
             )
           )

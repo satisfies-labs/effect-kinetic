@@ -1,6 +1,14 @@
 import { Option } from "effect"
 import { describe, expect, it } from "vite-plus/test"
-import { baseKeys, baseOf, idleFlags, pick, touchedKeys, type Layers, resolveTarget } from "../src/internal/target.ts"
+import {
+  extendBase,
+  idleFlags,
+  pick,
+  touchedKeys,
+  type Layers,
+  resolveTarget,
+  startingFrom
+} from "../src/internal/target.ts"
 
 const layers: Layers = {
   base: { opacity: 0, scale: 1 },
@@ -69,24 +77,6 @@ describe("resolveTarget", () => {
   })
 })
 
-describe("baseOf", () => {
-  it("prefers initial over the element's own value, so a waiting rest state starts from initial", () => {
-    expect(baseOf({ opacity: 1, y: 0 }, Option.some({ opacity: 0 }))).toEqual({ opacity: 0, y: 0 })
-  })
-})
-
-describe("baseKeys", () => {
-  it("is empty when initial names every key, so the mount reads no computed style", () => {
-    expect(baseKeys([{ opacity: 1 }, { opacity: 0.5 }], Option.some({ opacity: 0 }))).toEqual([])
-  })
-
-  it("lists each key a state names and initial doesn't, once", () => {
-    expect(
-      baseKeys([{ opacity: 1 }, { scale: 1.1, opacity: 0.8, transition: { duration: 0.1 } }], Option.none())
-    ).toEqual(["opacity", "scale"])
-  })
-})
-
 describe("touchedKeys", () => {
   it("adds the keys of every active gesture layer to the keys already touched", () => {
     expect(touchedKeys(layers, { ...idleFlags, hover: true }, [])).toEqual(["scale"])
@@ -99,6 +89,39 @@ describe("touchedKeys", () => {
   it("counts the rest state only while it waits for the viewport", () => {
     expect(touchedKeys(layers, idleFlags, [])).toEqual([])
     expect(touchedKeys({ ...layers, restInView: true }, idleFlags, [])).toEqual([])
+  })
+})
+
+describe("extendBase", () => {
+  it("reads only the keys the base doesn't have yet, and keeps what it has", () => {
+    const read = (keys: ReadonlyArray<string>) => Object.fromEntries(keys.map((key) => [key, `read ${key}`]))
+
+    expect(extendBase({ opacity: 0 }, ["opacity", "scale"], read)).toEqual({ opacity: 0, scale: "read scale" })
+  })
+
+  it("doesn't read the element when the base already has every key", () => {
+    const base = { opacity: 0 }
+
+    const read = () => {
+      throw new Error("read the element")
+    }
+
+    expect(extendBase(base, ["opacity"], read)).toBe(base)
+    expect(extendBase(base, [], read)).toBe(base)
+  })
+})
+
+describe("startingFrom", () => {
+  it("gives each key the starting value it knows, so Motion doesn't read the element", () => {
+    expect(startingFrom({ opacity: 1, y: 0, scale: 1.1 }, { opacity: 0, y: 8 })).toEqual({
+      opacity: [0, 1],
+      y: [8, 0],
+      scale: 1.1
+    })
+  })
+
+  it("leaves keyframe arrays as given", () => {
+    expect(startingFrom({ opacity: [0.5, 1] }, { opacity: 0 })).toEqual({ opacity: [0.5, 1] })
   })
 })
 
