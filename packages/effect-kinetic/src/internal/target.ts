@@ -17,6 +17,11 @@ export interface Layers {
   readonly exit: Option.Option<MotionState>
 }
 
+/** Every state a definition can name, lowest priority first, in Motion's order. */
+export const stateKeys = ["animate", "inView", "focus", "hover", "press", "drag", "pinch", "exit"] as const
+
+export type StateKey = (typeof stateKeys)[number]
+
 export interface Flags {
   readonly present: boolean
   readonly inView: boolean
@@ -46,11 +51,10 @@ export interface Target {
 const when = (active: boolean, state: Option.Option<MotionState>): Option.Option<MotionState> =>
   active ? state : Option.none()
 
-// Lowest priority first, as Motion orders `animate`, `whileInView`,
-// `whileFocus`, `whileHover`, `whileTap`, `whileDrag`, `whilePinch`, `exit`.
-const active = (layers: Layers, flags: Flags): ReadonlyArray<MotionState> =>
+// The gesture and exit layers that apply, lowest priority first, as Motion
+// orders `whileFocus`, `whileHover`, `whileTap`, `whileDrag`, `whilePinch`, `exit`.
+const activeGestures = (layers: Layers, flags: Flags): ReadonlyArray<MotionState> =>
   [
-    when(!layers.restInView || flags.inView, layers.rest),
     when(flags.focus, layers.focus),
     when(flags.hover, layers.hover),
     when(flags.press, layers.press),
@@ -58,6 +62,12 @@ const active = (layers: Layers, flags: Flags): ReadonlyArray<MotionState> =>
     when(flags.pinch, layers.pinch),
     when(!flags.present, layers.exit)
   ].flatMap(Option.toArray)
+
+// The rest state (`animate` or `whileInView`) sits under every gesture.
+const active = (layers: Layers, flags: Flags): ReadonlyArray<MotionState> => [
+  ...Option.toArray(when(!layers.restInView || flags.inView, layers.rest)),
+  ...activeGestures(layers, flags)
+]
 
 const withoutTransition = (state: MotionState): MotionKeyframes =>
   Object.fromEntries(Object.entries(state).filter(([key]) => key !== "transition"))
@@ -80,18 +90,9 @@ const keysOf = (state: MotionState): ReadonlyArray<string> => Object.keys(state)
 // the target, so an ended gesture returns there; keys no gesture touched are
 // left out, because naming a transform already at its target still restarts
 // the element's accelerated transform group.
-export const touchedKeys = (layers: Layers, flags: Flags, previous: ReadonlyArray<string>): ReadonlyArray<string> => {
-  const gestures = [
-    when(flags.focus, layers.focus),
-    when(flags.hover, layers.hover),
-    when(flags.press, layers.press),
-    when(flags.drag, layers.drag),
-    when(flags.pinch, layers.pinch),
-    when(!flags.present, layers.exit)
-  ].flatMap(Option.toArray)
-
-  return [...new Set([...previous, ...gestures.flatMap(keysOf)])]
-}
+export const touchedKeys = (layers: Layers, flags: Flags, previous: ReadonlyArray<string>): ReadonlyArray<string> => [
+  ...new Set([...previous, ...activeGestures(layers, flags).flatMap(keysOf)])
+]
 
 export const pick = (keyframes: MotionKeyframes, keys: ReadonlyArray<string>): MotionKeyframes =>
   Object.fromEntries(Object.entries(keyframes).filter(([key]) => keys.includes(key)))

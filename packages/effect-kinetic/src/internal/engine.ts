@@ -19,6 +19,8 @@ import {
   idleFlags,
   type Layers,
   resolveTarget,
+  type StateKey,
+  stateKeys,
   type Target,
   touchedKeys
 } from "./target.ts"
@@ -55,10 +57,6 @@ const resolve = <A>(state: Option.Option<MaybeState<A>>, args: A): Option.Option
 
 const resolveField = <A>(options: MotionOptions<A>, key: StateKey, args: A): Option.Option<MotionState> =>
   resolve(Option.fromUndefinedOr(options[key]), args)
-
-type StateKey = "animate" | "inView" | "focus" | "hover" | "press" | "drag" | "pinch" | "exit"
-
-const stateKeys: ReadonlyArray<StateKey> = ["animate", "inView", "focus", "hover", "press", "drag", "pinch", "exit"]
 
 const dragReport = (phase: "start" | "move" | "end", info: DragInfo): Option.Option<MotionReport> =>
   Match.value(phase).pipe(

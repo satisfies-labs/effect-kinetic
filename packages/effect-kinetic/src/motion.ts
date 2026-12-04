@@ -49,6 +49,7 @@ import type {
   PressOptions as MotionPressOptions
 } from "motion"
 import { run } from "./internal/engine.ts"
+import type { StateKey } from "./internal/target.ts"
 
 /**
  * Style values Motion animates: CSS properties, independent transforms such
@@ -194,8 +195,6 @@ export type MotionOptions<Args> = RestOptions<Args> &
   GestureOptions<Args> & {
     readonly exit?: Resolvable<Args>
   }
-
-type StateKey = "animate" | "inView" | "focus" | "hover" | "press" | "drag" | "pinch" | "exit"
 
 type KnownKey = keyof MotionKeyframes | "transition"
 
