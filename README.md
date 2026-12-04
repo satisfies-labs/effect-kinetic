@@ -12,7 +12,7 @@ Enter, exit, gestures, viewport and scroll from <a href="https://motion.dev">Mot
 
 <p align="center">
   <a href="https://github.com/satisfies-labs/effect-kinetic/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/satisfies-labs/effect-kinetic/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://www.npmjs.com/package/effect-kinetic"><img alt="npm" src="https://img.shields.io/npm/v/effect-kinetic?color=C6FF5A&labelColor=0A0A0A"></a>
+  <a href="https://www.npmjs.com/package/@satisfies-labs/effect-kinetic"><img alt="npm" src="https://img.shields.io/npm/v/effect-kinetic?color=C6FF5A&labelColor=0A0A0A"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-C6FF5A?labelColor=0A0A0A"></a>
 </p>
 
