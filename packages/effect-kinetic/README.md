@@ -3,7 +3,7 @@
 Motion ([motion.dev](https://motion.dev)) animations for [effect/ui](https://effect.website), as mounts. One definition per element carries its enter, exit, gestures, viewport and scroll behavior; the Model drives it through mount args, and the mount reports back as messages.
 
 ```sh
-bun add effect-kinetic effect@4.2.0 motion@14.14.0
+bun add @satisfies-labs/effect-kinetic effect@4.2.0 motion@14.14.0
 ```
 
 ```ts
