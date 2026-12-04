@@ -7,9 +7,10 @@ const at = (path: string) => new URL(path, import.meta.url).pathname
 const apps = ["vanilla", "react", "vue", "svelte", "plain", "kinetic"]
 
 // Production builds of every app, minified, so the harness measures what
-// users would ship.
+// users would ship. effect-kinetic resolves to its source, not a stale dist/.
 export default defineConfig({
   root: at("./apps"),
+  resolve: { alias: { "@satisfies-labs/effect-kinetic": at("../packages/effect-kinetic/src/index.ts") } },
   base: "./",
   plugins: [vue(), svelte()],
   oxc: { jsx: { runtime: "automatic" } },

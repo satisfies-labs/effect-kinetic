@@ -152,6 +152,16 @@ const settled = (page: Page, quiet = 500) =>
     { timeout: 60_000 }
   )
 
+// Playwright's click waits for the element to be stable, which hung once at 4× throttling.
+const click = (page: Page, testId: string): Promise<void> =>
+  page.evaluate((id) => {
+    const element = document.querySelector<HTMLButtonElement>(`button[data-testid="${id}"]`)
+
+    if (element === null) throw new Error(`no control ${id}`)
+
+    element.click()
+  }, testId)
+
 // Time from the click to the frame after the DOM reached the expected state
 // and every animation it started has finished.
 const timed = async (page: Page, action: () => Promise<void>, settled: string): Promise<number> => {
@@ -193,7 +203,7 @@ const sample = async (page: Page, app: App): Promise<Sample> => {
 
   const addMany = await timed(
     page,
-    () => page.getByTestId("add-many").click(),
+    () => click(page, "add-many"),
     "document.querySelectorAll('[data-testid=row]').length === 300"
   )
 
@@ -221,7 +231,7 @@ const sample = async (page: Page, app: App): Promise<Sample> => {
 
   const removeAll = await timed(
     page,
-    () => page.getByTestId("remove-all").click(),
+    () => click(page, "remove-all"),
     "document.querySelectorAll('[data-testid=row]').length === 0"
   )
 
