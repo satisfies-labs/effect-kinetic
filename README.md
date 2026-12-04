@@ -16,8 +16,6 @@ Enter, exit, gestures, viewport and scroll from <a href="https://motion.dev">Mot
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-C6FF5A?labelColor=0A0A0A"></a>
 </p>
 
-<p align="center"><img alt="A toast stage from the demo site, beside the definition that runs it" src="assets/stage-toast.png" width="900"></p>
-
 ## Why
 
 - **One definition per element.** An effect/ui element takes one mount, so `defineMotion` carries every behavior of that element: enter, exit, hover, press, focus, drag, pinch, in view and scroll.
