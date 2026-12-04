@@ -1,0 +1,45 @@
+{
+  "source": "https://github.com/Effect-TS/ui/blob/main/packages/ui/benchmark/js-framework-benchmark/README.md",
+  "raw": "https://github.com/Effect-TS/ui/tree/main/packages/ui/benchmark/js-framework-benchmark/results",
+  "launch": "https://ui.effect.website/",
+  "date": "2026-11-26",
+  "harness": "krausest/js-framework-benchmark 0f4e789",
+  "browser": "headless Chromium 153.0.8010.52",
+  "machine": "Shared Azure VM, AMD EPYC 7763 (16 vCPUs), 62 GB RAM, Linux 6.18",
+  "method": "Median of two full runs pooled, 15 iterations of each CPU benchmark per run",
+  "versions": {
+    "vanilla": "",
+    "effect-ui": "commit 6f86af8, effect 4.1.6",
+    "react": "19.2.0 (react-hooks)",
+    "vue": "3.5.39",
+    "svelte": "5.42.1",
+    "solid": "1.9.3"
+  },
+  "operations": [
+    { "key": "create1k", "label": "Create 1,000 rows", "throttle": 1 },
+    { "key": "replace1k", "label": "Replace 1,000 rows", "throttle": 1 },
+    { "key": "update10th", "label": "Update every 10th row", "throttle": 4 },
+    { "key": "select", "label": "Select a row", "throttle": 4 },
+    { "key": "swap", "label": "Swap two rows", "throttle": 4 },
+    { "key": "remove", "label": "Remove a row", "throttle": 2 },
+    { "key": "create10k", "label": "Create 10,000 rows", "throttle": 1 },
+    { "key": "append1k", "label": "Append 1,000 rows", "throttle": 1 },
+    { "key": "clear1k", "label": "Clear 1,000 rows", "throttle": 4 }
+  ],
+  "scriptMs": {
+    "vanilla": [6.9, 15.4, 1.1, 0.8, 0.6, 1.0, 68.8, 7.3, 30.9],
+    "effect-ui": [23.3, 32.0, 16.1, 6.9, 6.3, 3.1, 181, 25.2, 40.0],
+    "react": [23.6, 41.3, 12.9, 8.4, 62.3, 3.6, 422, 25.7, 64.3],
+    "vue": [22.9, 33.3, 7.3, 3.4, 3.8, 8.5, 203, 22.3, 46.5],
+    "svelte": [11.5, 22.6, 3.4, 7.3, 4.7, 1.7, 101, 12.7, 36.1],
+    "solid": [10.1, 21.3, 2.8, 2.7, 3.3, 1.1, 93.7, 10.6, 40.6]
+  },
+  "load": {
+    "vanilla": { "gzipKb": 2.5, "firstPaintMs": 64.8, "readyMb": 0.6, "runMb": 1.9 },
+    "effect-ui": { "gzipKb": 52.8, "firstPaintMs": 381, "readyMb": 1.2, "runMb": 4.1 },
+    "react": { "gzipKb": 51.4, "firstPaintMs": 419, "readyMb": 1.2, "runMb": 4.4 },
+    "vue": { "gzipKb": 23.3, "firstPaintMs": 154, "readyMb": 0.9, "runMb": 3.9 },
+    "svelte": { "gzipKb": 9.7, "firstPaintMs": 106, "readyMb": 0.7, "runMb": 2.9 },
+    "solid": { "gzipKb": 4.5, "firstPaintMs": 68.2, "readyMb": 0.6, "runMb": 2.7 }
+  }
+}

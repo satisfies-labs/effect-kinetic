@@ -3,7 +3,7 @@
 // and from the Chrome DevTools Protocol.
 //
 // Each scenario runs `runs` times per app in a fresh page, in interleaved
-// order (vanilla, react, kinetic, vanilla, ...) so drift in machine load hits
+// order (vanilla, react, vue, svelte, plain, kinetic, vanilla, ...) so drift in machine load hits
 // every app equally. We report the median and the spread (p25-p75).
 //
 // Usage: node bench/run.ts [--runs 15] [--cpu 4]
@@ -14,7 +14,7 @@ import { extname, join } from "node:path"
 import { gzipSync } from "node:zlib"
 import { chromium, type Page } from "@playwright/test"
 
-const apps = ["vanilla", "react", "kinetic"] as const
+const apps = ["vanilla", "react", "vue", "svelte", "plain", "kinetic"] as const
 
 type App = (typeof apps)[number]
 
@@ -260,7 +260,11 @@ for (let run = 0; run < runs; run += 1) {
     const page = await context.newPage()
 
     await page.addInitScript(installProbes)
-    samples.get(app)?.push(await sample(page, app))
+    samples.get(app)?.push(
+      await sample(page, app).catch((cause: Error) => {
+        throw new Error(`${app}, run ${run + 1}: ${cause.message}`, { cause })
+      })
+    )
     await context.close()
   }
 

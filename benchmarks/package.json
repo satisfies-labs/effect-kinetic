@@ -8,14 +8,20 @@
   },
   "dependencies": {
     "@satisfies-labs/effect-kinetic": "workspace:*",
+    "@vueuse/core": "15.1.0",
     "effect": "4.2.0",
     "motion": "14.14.0",
+    "motion-v": "2.13.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "svelte": "5.60.2",
+    "vue": "3.5.47"
   },
   "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-vue": "6.1.1"
   }
 }
